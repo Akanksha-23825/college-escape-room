@@ -17,6 +17,7 @@ public class NoteSystem : MonoBehaviour
     [TextArea]
     [SerializeField] private string noteContent = "";
 
+    private bool alreadyCollected = false;
     private bool isReading = false;
 
     void Start()
@@ -66,9 +67,16 @@ public class NoteSystem : MonoBehaviour
         if (notePaper != null)
             notePaper.SetActive(!reading);
 
-        if (reading && noteTextUI != null)
+        if (reading)
         {
-            noteTextUI.text = noteContent;
+            if (noteTextUI != null)
+                noteTextUI.text = noteContent;
+
+            if (!alreadyCollected && ClueProgressManager.Instance != null)
+            {
+                alreadyCollected = true;
+                ClueProgressManager.Instance.CollectClue();
+            }
         }
     }
 }
