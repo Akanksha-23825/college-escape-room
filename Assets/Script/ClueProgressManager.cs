@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class ClueProgressManager : MonoBehaviour
@@ -11,24 +12,26 @@ public class ClueProgressManager : MonoBehaviour
 
     [Header("UI References")]
     public TMP_Text progressText;
+    public Slider progressBar;
     public GameObject goToExitButton;
 
     [Header("Teleport Target")]
     public Transform player;
     public Transform exitRoomPoint;
 
-    void Awake()
-    {
-        Instance = this;
-    }
+    void Awake() => Instance = this;
 
     void Start()
     {
         if (goToExitButton != null) goToExitButton.SetActive(false);
+        if (progressBar != null)
+        {
+            progressBar.minValue = 0;
+            progressBar.maxValue = totalClues;
+        }
         UpdateHUD();
     }
 
-    // Call this whenever a clue note is opened/collected
     public void CollectClue()
     {
         if (collectedCount < totalClues)
@@ -41,7 +44,10 @@ public class ClueProgressManager : MonoBehaviour
     private void UpdateHUD()
     {
         if (progressText != null)
-            progressText.text = $"Hints Collected: {collectedCount} / {totalClues}";
+            progressText.text = $"HINTS: {collectedCount} / {totalClues}";
+
+        if (progressBar != null)
+            progressBar.value = collectedCount;
 
         if (collectedCount >= totalClues && goToExitButton != null)
         {
@@ -51,7 +57,6 @@ public class ClueProgressManager : MonoBehaviour
         }
     }
 
-    // Wired to the "Go to Final Exit" UI Button
     public void TeleportToFinalExit()
     {
         if (player == null || exitRoomPoint == null) return;
