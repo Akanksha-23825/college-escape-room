@@ -182,9 +182,11 @@ See the `LICENSE` file for more information.
 
 # 👤 Author
 
-## Sumit Kumar Chaudhary
+##Akanksha N 
+##Poornashree H V 
+##Pranjal V U 
 
-- GitHub: https://github.com/sumitchaudhary980
+- GitHub: https://github.com/Akanksha-23825
 
 ---
 
